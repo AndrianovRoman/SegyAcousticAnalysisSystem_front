@@ -3,6 +3,8 @@ import { Container, Typography, TextField, Button, Link, Alert } from "@mui/mate
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
+const MIN_PASSWORD_LENGTH = 6;
+
 export default function RegisterPage() {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
@@ -16,6 +18,11 @@ export default function RegisterPage() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
+
+        if (password.length < MIN_PASSWORD_LENGTH) {
+            setError('Пароль должен содержать минимум 6 символов');
+            return;
+        }
 
         if (password !== confirmPassword) {
             setError('Пароли не совпадают');
@@ -65,6 +72,7 @@ export default function RegisterPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
+                    inputProps={{ minLength: MIN_PASSWORD_LENGTH }}
                 />
                 <TextField
                     fullWidth
